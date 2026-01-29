@@ -1,7 +1,9 @@
 import logging
 import os
+import re
 
 from pypdfium2 import PdfDocument, PdfTextPage
+from re import Match
 
 YEN = r"(\d{1,3}(?:,\d{3})*|\d+)"
 PAYSLIP_LABEL_NAME = {
@@ -36,5 +38,13 @@ if __name__ == '__main__':
 		bottom = None,
 		errors = 'strict'
 	)
+
+	payslip_items = {}
+	for label, regular_expression in PAYSLIP_LABEL_NAME.items():
+		search_text: Match = re.search(regular_expression, import_text)
+		if search_text:
+			payslip_items[label] = int(re.sub(r"\D", '', search_text.group(1)))
+		else:
+			payslip_items[label] = None
 
 	logging.info(msg = '処理が正常に終了しました。')
