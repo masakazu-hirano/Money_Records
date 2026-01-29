@@ -1,1 +1,1 @@
-pypdf[full] == 6.6.2
+pypdfium2 == 5.3.0
