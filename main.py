@@ -3,6 +3,17 @@ import os
 
 from pypdfium2 import PdfDocument, PdfTextPage
 
+YEN = r"(\d{1,3}(?:,\d{3})*|\d+)"
+PAYSLIP_LABEL_NAME = {
+	'総支給額': rf"総支給額/GrossPay\s*\s*{YEN}",
+	'通勤手当': rf"通勤手当計/Travel|通勤手当|Travel\s*{YEN}",
+	'住民税': rf"住民税/Inhab\.Tax\s*{YEN}",
+	'所得税': rf"所得税/IncomeTax\s*{YEN}",
+	'健康保険': rf"健康保険/Health\s*{YEN}",
+	'厚生年金': rf"厚生年金/Welfare\s*{YEN}",
+	'雇用保険': rf"雇用保険/EmployIns\s*{YEN}",
+}
+
 if __name__ == '__main__':
 	logging.basicConfig(
 		level = logging.INFO,
